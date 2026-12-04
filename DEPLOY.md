@@ -6,9 +6,9 @@ DS Visualizer is a static single-page app: no backend, no Functions, no database
 - **Production branch:** `main`
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
-- **Artifact:** `dist/index.html` (~1.0 MB, ~300 kB gzip), two small SVGs, and one optional PDF per chapter under `dist/cours/`; the largest file is far below the 25 MiB limit.
+- **Artifact:** `dist/index.html` (~1.6 MB, ~615 kB gzip), two small SVGs, one optional course PDF per chapter under `dist/cours/`, and the exercise-sheet PDFs under `dist/exercices/`; the largest file is far below the 25 MiB limit.
 
-`dist/` is gitignored on purpose: it is rebuilt from source on every deploy. The current branch builds with **320 tests passing**.
+`dist/` is gitignored on purpose: it is rebuilt from source on every deploy. The current branch builds with **429 tests passing**.
 
 **Before you start:** push the commit you want to deploy to `origin/main`. Cloudflare builds from GitHub, never from your working tree.
 
@@ -38,7 +38,7 @@ Every push to `main` builds and deploys automatically; other branches get free p
 
 `npm run build` runs `tsc -b && vite build` and writes the single-file bundle into `dist`. Cloudflare installs dependencies automatically; do not add an install command.
 
-**Course PDFs:** place them in `public/cours/` and commit them. Pages builds only what is pushed to GitHub, so a PDF left on your desktop or in `dist/` alone will not be deployed.
+**Course and exercise PDFs:** place the course handouts in `public/cours/` and the exercise sheets in `public/exercices/`, then commit them. Pages builds only what is pushed to GitHub, so a PDF left on your desktop or in `dist/` alone will not be deployed.
 
 Optional hardening: in **Settings → Environment variables**, add `NODE_VERSION=22` to **both** Production and Preview, so a future build-image update cannot silently change the major Node version.
 
@@ -46,7 +46,7 @@ Optional hardening: in **Settings → Environment variables**, add `NODE_VERSION
 
 Select **Save and deploy**. The first build takes about a minute; follow the log in **Deployments**. When it turns green, open the `*.pages.dev` URL.
 
-No `_redirects`, `_headers`, `200.html` or SPA fallback is needed. All navigation uses hash routes (`#/chapitre-1` … `#/chapitre-6`), so Pages only ever serves the root document and its assets.
+No `_redirects`, `_headers`, `200.html` or SPA fallback is needed. All navigation uses hash routes (`#/chapitre-1` … `#/chapitre-7`), so Pages only ever serves the root document and its assets.
 
 ---
 
@@ -87,16 +87,17 @@ HTTPS is provisioned automatically. Domains activate in minutes, sometimes up to
 
 Run through this once on the production URL:
 
-1. **Menu:** six active chapter cards, no “Bientôt disponible” card.
-2. **Routes:** open `#/chapitre-1` … `#/chapitre-6` directly, refresh each one, then use browser back/forward.
+1. **Menu:** seven active chapter cards, no “Bientôt disponible” card.
+2. **Routes:** open `#/chapitre-1` … `#/chapitre-7` directly, refresh each one, then use browser back/forward.
 3. **Navigation:** `← Menu` and `Échap` return to the menu.
 4. **Chapter 1:** each of the four profiles loads (pile, file ordinaire, file décalage, file circulaire).
-5. **Course PDF:** the document button opens the matching chapter PDF in a right-side drawer; player shortcuts are suspended while it is open, the left edge resizes it, and `Échap` closes it.
-6. **File 3 · circulaire:** run the trace, the reuse scenario, and a full state; check the `(av + 1) % 5` / `(ar + 1) % 5` card, the memory cell colours, and hover/keyboard focus linking.
-7. **Playback:** play, step forward/back, speed, reset, scenario picker.
-8. **Theme and presentation:** toggle dark theme and `P` presentation mode; code stays readable.
-9. **Layouts:** 1920×1080, 1366×768, and a narrow window (~900 px).
-10. **Console:** DevTools → Console shows no errors; Network shows no third-party requests (opening the drawer only fetches the same-origin PDF).
+5. **Chapter 7:** both profiles load; run the course search, the three deletion cases and a duplicate insertion, and check that the **Invariant d’ordre** card stays green.
+6. **Course PDF:** the document button opens the matching chapter PDF in a right-side drawer; player shortcuts are suspended while it is open, the left edge resizes it, and `Échap` closes it.
+7. **File 3 · circulaire:** run the trace, the reuse scenario, and a full state; check the `(av + 1) % 5` / `(ar + 1) % 5` card, the memory cell colours, and hover/keyboard focus linking.
+8. **Playback:** play, step forward/back, speed, reset, scenario picker.
+9. **Theme and presentation:** toggle dark theme and `P` presentation mode; code stays readable.
+10. **Layouts:** 1920×1080, 1366×768, and a narrow window (~900 px).
+11. **Console:** DevTools → Console shows no errors; Network shows no third-party requests (opening the drawer only fetches the same-origin PDF).
 
 Note: the hosted site has no service worker, so a first visit needs network access. The app itself makes no further requests; for true offline use, open the locally built `dist/index.html` directly.
 
@@ -121,7 +122,7 @@ Note: the hosted site has no service worker, so a first visit needs network acce
 | Projects per account | 100 |
 | Preview deployments | unlimited |
 
-This project uses 3 app files plus one PDF per chapter, one build per push, and a 1.0 MB entry file, so the free plan is comfortable.
+This project uses 3 app files plus the course and exercise PDFs, one build per push, and a ~1.6 MB entry file, so the free plan is comfortable.
 
 ---
 

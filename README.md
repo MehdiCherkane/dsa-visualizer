@@ -2,27 +2,27 @@
 
 Teaching platform for data structures in C (`Structures de données`), built with Vite + React + TypeScript. Each chapter is an independent plugin behind one shared player, visualization shell, and chapter menu. The project turns the professor's static course PDFs into interactive, step-by-step demos, with the handouts one click away in a side drawer.
 
-**All six chapters are available:** static stacks and queues (`piles-files-statiques`), singly linked lists (`lsc`), dynamic stacks and queues (`pile` / `file`), doubly linked lists (`ldc`), circular doubly linked lists (`lddc`), and binary trees (`trees`).
+**All seven chapters are available:** static stacks and queues (`piles-files-statiques`), singly linked lists (`lsc`), dynamic stacks and queues (`pile` / `file`), doubly linked lists (`ldc`), circular doubly linked lists (`lddc`), binary trees (`trees`), and binary search trees (`abr`).
 
 ## Run
 
 ```bash
 npm ci        # once, uses package-lock.json
-npm test      # vitest suite (427 tests)
+npm test      # vitest suite (429 tests)
 npm run lint  # oxlint
 npm run build # typecheck + single-file offline build
 npm run dev   # local dev server
 ```
 
-`npm run build` produces **one self-contained `dist/index.html`** (`vite-plugin-singlefile`). Open it by double-click: no server and no network access are required — no CDNs, no external fonts or images. The optional course PDFs are the only sibling assets (see below).
+`npm run build` produces **one self-contained `dist/index.html`** (`vite-plugin-singlefile`). Open it by double-click: no server and no network access are required — no CDNs, no external fonts or images. The optional course and exercise PDFs are the only sibling assets (see below).
 
-To publish it, follow [DEPLOY.md](DEPLOY.md): Cloudflare Pages, free plan, static, no backend.
+To publish it, follow [DEPLOY.md](DEPLOY.md): Cloudflare Pages, free plan, static, no backend. A French classroom guide is available in [GUIDE_UTILISATION.md](GUIDE_UTILISATION.md).
 
-Navigation is hash-based so it also works from `file://`: `#/` (main menu, the entry point), `#/exercices` (exercise sheets), `#/exercices/<id>` (one sheet), `#/presa` (Presa Android app), and `#/chapitre-1` through `#/chapitre-6` for the six chapters. Unknown hashes fall back to the menu, and `Échap` or the `← Menu` header button leaves the demo.
+Navigation is hash-based so it also works from `file://`: `#/` (main menu, the entry point), `#/exercices` (exercise sheets), `#/exercices/<id>` (one sheet), `#/presa` (Presa Android app), and `#/chapitre-1` through `#/chapitre-7` for the seven chapters. Unknown hashes fall back to the menu, and `Échap` or the `← Menu` header button leaves the demo.
 
 ### Course PDFs
 
-The six course handouts ship as `public/cours/chapitre-<n>.pdf` (`chapitre-1.pdf` … `chapitre-6.pdf`, ~5.4 MB total). The document button in the header opens the matching PDF in a right-side drawer, with a direct **Ouvrir dans un nouvel onglet** fallback. Drag the drawer's left edge (or focus it and use `←`/`→`) to widen or narrow it; double-click resets the width, which is kept while the app stays open. The PDFs are copied to `dist/cours/`; they are never inlined, so the HTML stays around 1 MB whatever their size. Missing files do not break the app or the build, but the drawer has nothing to display for that chapter. Some browsers refuse to embed PDFs from `file://`; the new-tab link still opens the document.
+The seven course handouts ship as `public/cours/chapitre-<n>.pdf` (`chapitre-1.pdf` … `chapitre-7.pdf`, ~6.0 MB total). The document button in the header opens the matching PDF in a right-side drawer, with a direct **Ouvrir dans un nouvel onglet** fallback. Drag the drawer's left edge (or focus it and use `←`/`→`) to widen or narrow it; double-click resets the width, which is kept while the app stays open. The PDFs are copied to `dist/cours/`; they are never inlined, so the HTML stays around 1.6 MB whatever their size. Missing files do not break the app or the build, but the drawer has nothing to display for that chapter. Some browsers refuse to embed PDFs from `file://`; the new-tab link still opens the document.
 
 ### Exercices (TP)
 
@@ -32,7 +32,7 @@ Each sheet shows one question at a time (progress bar, clickable stepper, Previo
 
 A question may also carry an optional `simulation`: a list of frames with stacks of 4-digit packets, highlighted digit groups, carry, variables, call stack and program output. `src/ui/QuestionSimulation.tsx` renders it inline under the statement with Replay, Previous / Next and clickable step dots. The data stays offline and resets when the question changes.
 
-Chapter 1 ships three sheets (`src/exercices/data/chapitre1.ts`, 7 questions). Chapter 3 ships the TP 3 handout **Somme de deux grands nombres** (`src/exercices/data/chapitre3.ts`, 5 questions, one step-by-step simulation per question), with its PDF at `public/exercices/chapitre-3.pdf`.
+Chapter 1 ships three sheets (`src/exercices/data/chapitre1.ts`, 6 questions). Chapter 2 ships the TP 2 handout **Gestion des étudiants par liste simplement chaînée** (`src/exercices/data/chapitre2.ts`, 10 questions, one step-by-step simulation per question), with its PDF at `public/exercices/chapitre-2.pdf`. Chapter 3 ships the TP 3 handout **Somme de deux grands nombres** (`src/exercices/data/chapitre3.ts`, 5 questions, one step-by-step simulation per question), with its PDF at `public/exercices/chapitre-3.pdf`.
 
 Each handout PDF (`public/exercices/chapitre-<n>.pdf`) opens in the same resizable right-side drawer as the course PDFs, with an **Ouvrir dans un nouvel onglet** fallback. Long C solutions scroll inside a fixed-height code panel, so the sheet keeps a stable layout.
 
@@ -58,7 +58,6 @@ The circular profile adds two side cards: **Calcul des indices** evaluates both 
 
 - **Entiers** (`int`): the course list `9 → 2 → 5`; display, insert head/tail, delete head/by-value, search and destroy.
 - **Circulaire** (`circulaire`): the same integer operations on a closed ring (`5.suivant == 9`), with `debut` kept outside the ring. The shared ring router mirrors the `suivant` cell per node so the dot faces its successor, uses straight dot-to-border links from four nodes upwards, outward rounded arcs for the two- and three-node drawings, and a visible self-loop for a single node. Every arrowhead lands on the target border without crossing a foreign card for 0–8 nodes.
-- **Étudiants** (`etudiant`): a student registry (`E1 = {101, AAA, aaa}`, …) with display, `inscrireEtudiant`, `radierEtudiant` and `detruireListe`.
 
 ### Chapitre 3 — Piles et files dynamiques (`pile` / `file`)
 
@@ -78,7 +77,15 @@ The circular profile adds two side cards: **Calcul des indices** evaluates both 
 
 ### Chapitre 6 — Arbres binaires (`trees`)
 
-- **Entiers** (`int`): build the six-node course tree with `creerNoeud`, then animate recursive prefix, infix, and postfix traversals and postorder destruction. A `Pile d’appels` panel shows each recursive frame, its argument, source line and traversal phases, with optional NULL calls; the exercise tree and empty-tree base case are available as guided scenarios. Binary search tree operations are reserved for Chapter 7.
+- **Entiers** (`int`): build the six-node course tree with `creerNoeud`, then animate recursive prefix, infix, and postfix traversals and postorder destruction. A `Pile d’appels` panel shows each recursive frame, its argument, source line and traversal phases, with optional NULL calls; the exercise tree and empty-tree base case are available as guided scenarios. Binary search tree operations are covered in Chapter 7.
+
+### Chapitre 7 — Arbres binaires de recherche (`abr`)
+
+- **Entiers** (`int`): the course BST `50 / 30 / 70 / 20 / 40 / 60 / 80`, with directed search, insertion, deletion and inorder traversal. Search follows one branch per comparison; insertion shows the returned node reassigned to each parent link and to `racine`; deletion covers the leaf, one-child and two-child cases, the last using the minimum of the right subtree as successor.
+- **Étudiants** (`etudiant`): the student registry from the exercise (`205, 150, 260, 120, 180, 240, 280`) with `construireRegistre`, `estInscrit`, `inscrireEtudiant`, `radierEtudiant` and `parcoursInfixe`. Duplicate insertions leave the tree unchanged.
+- An **Invariant d’ordre** side card shows the current inorder sequence and checks that it is strictly increasing, making the defining BST property visible at every step.
+- 4 guided scenarios: 2 integer (the course search with a found and an absent value; the empty-tree search/delete case) and 2 student (the registry build, lookup and deletion; the three radiations).
+- Max nodes = 12 per tree.
 
 For the list, stack, and queue chapters, the demo shows:
 
@@ -87,13 +94,13 @@ For the list, stack, and queue chapters, the demo shows:
 - pointer rewrites animated red (old, dashed) → green (new);
 - a step-by-step player with French captions, condition evaluations, badges (`cas-particulier`, `debut-modifie`), live printf console, watch panel (globals + locals), and a call journal;
 - a header document button that opens the current chapter's course PDF in a resizable right-side drawer;
-- 10 ready-made scenarios for the static structures, 8 for the doubly linked list, 18 for the circular list (15 integer + 3 student), and 4 for the binary tree, loadable from the header.
+- 10 ready-made scenarios for the static structures, 8 for the doubly linked list, 18 for the circular list (15 integer + 3 student), 4 for the binary tree, and 4 for the binary search tree (2 integer + 2 student), loadable from the header.
 
 One step = one executed C statement (including every condition/loop evaluation). Snapshots are fully frozen; stepping backwards is exact.
 
 ### Chapter registry
 
-All six chapters are registered in `src/registry.ts` and exposed as active menu cards; `fr.menu.soonItems` is empty. A future chapter means a new plugin folder plus one registration line: the menu card, profile switcher, routes and keyboard shell are derived from the registry, so `core/` and `ui/` stay unchanged. If a chapter is announced before implementation, it can be listed as a disabled **Bientôt disponible** card in `soonItems`.
+All seven chapters are registered in `src/registry.ts` and exposed as active menu cards; `fr.menu.soonItems` is empty. A future chapter means a new plugin folder plus one registration line: the menu card, profile switcher, routes and keyboard shell are derived from the registry, so `core/` and `ui/` stay unchanged. If a chapter is announced before implementation, it can be listed as a disabled **Bientôt disponible** card in `soonItems`.
 
 ## Architecture
 
@@ -109,6 +116,8 @@ src/
                          shared renderer in circle mode
   structures/trees/      chapitre 6 plugin: binary-tree memory model, recursive
                          traversal/destruction steps, SVG renderer, scenarios
+  structures/abr/        chapitre 7 plugin: binary search tree model, directed
+                         search/insert/delete steps, order-invariant panel, scenarios
   structures/lsc/        chapitre 2 plugin: singly linked list memory model,
                          C sources + symbolic line labels, steps, scenarios
   structures/piles-files/ chapitre 3 plugin: stack and queue profiles, memory model,
@@ -131,6 +140,7 @@ Key guarantees enforced by tests:
 - the chapter 2 and 3 operations finish on the expected arrays and satisfy their structural invariants; the circular chapter 2 profile matches an array oracle on empty / 1 / 2 / 3 / 8-node lists and keeps `checkCircularInvariants` true after 20 random operations;
 - the shared ring router keeps every `suivant` arrowhead on the target border and avoids foreign cards for 0–8 nodes, with fixed two/three/four-node drawings and shortest-side cell flips above four;
 - the chapter 1 stack and three queue profiles reproduce the course traces and reject overflow / underflow; the circular ring keeps a fixed centred fit, non-colliding pointers, badges and wrap arc for capacities 3–8, and its empty callout stays outside the ring at 1366×768 and 1920×1080;
+- the chapter 7 BST keeps `isAbr` true after every operation, its inorder traversal is strictly increasing, and search / insert / delete cover absent values, duplicates, empty trees and the three deletion cases;
 - `checkInvariants` holds after every random 20-operation LDC sequence (no cycles, mirror forward/backward walk, no reachable freed node);
 - `checkCircularInvariants` holds on every final circular-list state (mirror `suivant`/`precedent`, exactly one turn, no NULL inside a non-empty ring), while `checkRingInvariants` verifies on every intermediate step that the links reachable from `debut` still form one closed walk;
 - every symbolic line label points at the C line that contains its expected substring;
@@ -141,7 +151,7 @@ Key guarantees enforced by tests:
 ## UI shortcuts
 
 - `← / →` previous / next step · `Space` play-pause · `Home / End` start / finish
-- `↑ / ↓` faster / slower · `+ / -` zoom · `0 / F` fit · `D` bottom panels · `P` presentation · `R` reset (confirmation shown)
+- `↑ / ↓` faster / slower · `+ / -` zoom · `0 / F` fit · `Shift+F` fullscreen · `D` bottom panels · `P` presentation · `R` reset (confirmation shown)
 - `?` (header button) keyboard-shortcut popover
 - `Échap` returns to the main menu (only when no popover or dialog is open)
 - mouse wheel zooms at the cursor, drag pans, double-click fits; the toolbar also exposes −, 100 %, +, Ajuster and an Auto/Manuel chip.
