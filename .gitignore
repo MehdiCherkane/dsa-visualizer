@@ -29,7 +29,10 @@ playwright-report
 test-results
 scripts/shots/
 scripts/debug-*
+scripts/_*
 scripts/*.png
+*.exe
+ses_*.json
 *.tsbuildinfo
 .vite
 .env
