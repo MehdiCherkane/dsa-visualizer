@@ -48,3 +48,7 @@ npm run build
 ```
 
 The [architecture and chapter reference](docs/VISUALIZER_INTERNALS.md) documents the plugin registry, playback engine, memory models, renderer, and invariants. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## License
+
+The original DS Visualizer source code is available under the [MIT License](LICENSE). Bundled course and exercise materials, Presa assets, and other third-party content are subject to their respective terms.
