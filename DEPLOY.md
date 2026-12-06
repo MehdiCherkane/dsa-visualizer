@@ -23,7 +23,7 @@ Every push to `main` builds and deploys automatically; other branches get free p
 1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/).
 2. Go to **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
 3. Authorize Cloudflare for GitHub if asked, then select **`MehdiCherkane/dsa-visualizer`**.
-4. Project name: `dsa-visualizer` (the site becomes `https://dsa-visualizer.pages.dev`; Cloudflare appends a suffix if the name is taken).
+4. Project name: choose a name for this deployment. Cloudflare displays the assigned `pages.dev` hostname after the first deploy.
 5. Production branch: **`main`**.
 
 ### 2. Build settings
@@ -63,7 +63,7 @@ npx wrangler pages project create dsa-visualizer   # choose production branch: m
 npx wrangler pages deploy dist --project-name=dsa-visualizer
 ```
 
-The Wrangler commands are free. The project is served at `https://dsa-visualizer.pages.dev`.
+The Wrangler commands are free. Open the deployment URL printed by Wrangler.
 
 You can also drag and drop `dist/` in the dashboard: **Workers & Pages → Create application → Pages → Drag and drop your files**.
 
@@ -106,7 +106,7 @@ Note: the hosted site has no service worker, so a first visit needs network acce
 ## Updating and rolling back
 
 - **Update:** push to `main` → Pages rebuilds and promotes the deployment.
-- **Preview:** push any other branch → preview URL `https://<branch>.dsa-visualizer.pages.dev`. Builds count toward the monthly quota; restrict branches in **Settings → Builds & deployments** if needed.
+- **Preview:** a branch build gets its own URL under the assigned `pages.dev` hostname. Builds count toward the monthly quota; restrict branches in **Settings → Builds & deployments** if needed.
 - **Rollback:** **Deployments** → find the last good production deployment → three-dot menu → **Rollback to this deployment**. Takes effect immediately. Preview deployments are not rollback targets.
 
 ---
