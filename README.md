@@ -2,6 +2,10 @@
 
 Explore data structures in C through seven interactive chapters in French. Step through a C operation and watch the code, pointers, memory, and output change together. You can also open the matching course handout or work through a guided exercise.
 
+![Chapter 2 shows a circular linked list beside the C source and the variable watch panel](docs/screenshots/circular-linked-list.webp)
+
+[View the chapter selection screen](docs/screenshots/chapter-menu.webp).
+
 ## Run locally
 
 Use Node.js 22 (22.12+) or Node.js 24 and npm. From the repository root:
